@@ -4,45 +4,28 @@ import Head from 'next/head';
 const MARKETS = {
   SA: {
     name: '🇸🇦 السعودية', dir: 'rtl', currency: 'SAR', piRate: 2.5,
-    labels: {
-      sub: 'الكاميرا الذكية، المتاجر، والمقاضي والتوصيل الفوري بعملة Pi', wallet: 'ربط محفظة Pi',
-      country: 'بلد المشتري:', scope: 'نطاق المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐',
-      catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة',
-      searchPh: 'ابحث عن مقاضي، وجبة، سيارة، أو ارفع صورة...', searchBtn: 'مطابقة AI',
-      camBtn: '📷 الكاميرا الذكية / صورة AI', shipTitle: 'شركة التوصيل الفوري / الشحن:',
-      itemP: 'سعر الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'اطلب وادفع بـ Pi',
-      detected: 'تم تحليل الصورة بالرؤية الحاسوبية (تطابق 98%)'
-    },
+    labels: { sub: 'الكاميرا الذكية، المتاجر، والمقاضي والتوصيل بعملة Pi', wallet: 'ربط Pi', country: 'البلد:', scope: 'المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐', catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة', searchPh: 'ابحث عن مقاضي، وجبة، سيارة، أو ارفع صورة...', searchBtn: 'بحث AI', camBtn: '📷 الكاميرا الذكية / صورة AI', shipTitle: 'شركة التوصيل / الشحن:', itemP: 'الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'ادفع بـ Pi', detected: 'تم تحليل الصورة بالذكاء الاصطناعي (98%)' },
     shipping: [
-      { id: 'hunger', name: '🍔 هنقرستيشن (HungerStation)', fee: 12, days: '30-45 دقيقة' },
-      { id: 'jahez', name: '🛵 جاهز (Jahez)', fee: 14, days: '25-40 دقيقة' },
-      { id: 'ninja', name: '⚡ نينجا (Ninja مقاضي)', fee: 9, days: '20-30 دقيقة' },
-      { id: 'smsa', name: '🚚 سمسا إكسبريس (SMSA)', fee: 28, days: '1-2 يوم' },
+      { id: 'hunger', name: '🍔 هنقرستيشن (HungerStation)', fee: 12, days: '30-45 د' },
+      { id: 'jahez', name: '🛵 جاهز (Jahez)', fee: 14, days: '25-40 د' },
+      { id: 'ninja', name: '⚡ نينجا (Ninja مقاضي)', fee: 9, days: '20-30 د' },
+      { id: 'smsa', name: '🚚 سمسا (SMSA شحن)', fee: 28, days: '1-2 يوم' },
       { id: 'dhl', name: '✈️ DHL Express (دولي)', fee: 110, days: '3-5 أيام' }
     ],
     foodLinks: [
       { n: 'هنقرستيشن ↗', u: 'https://hungerstation.com', bg: '#ffcc00', c: '#000' },
       { n: 'جاهز Jahez ↗', u: 'https://jahez.net', bg: '#d62828', c: '#fff' },
       { n: 'أسواق التميمي ↗', u: 'https://tamimimarkets.com', bg: '#1e8449', c: '#fff' },
-      { n: 'كارفور السعودية ↗', u: 'https://carrefourksa.com', bg: '#004e98', c: '#fff' }
+      { n: 'كارفور ↗', u: 'https://carrefourksa.com', bg: '#004e98', c: '#fff' }
     ]
   },
   AE: {
     name: '🇦🇪 الإمارات', dir: 'rtl', currency: 'AED', piRate: 2.45,
-    labels: {
-      sub: 'الكاميرا الذكية، المتاجر، والمقاضي والتوصيل الفوري بعملة Pi', wallet: 'ربط محفظة Pi',
-      country: 'بلد المشتري:', scope: 'نطاق المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐',
-      catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة',
-      searchPh: 'ابحث عن مقاضي، وجبة، أو منتج...', searchBtn: 'مطابقة AI',
-      camBtn: '📷 الكاميرا الذكية / صورة AI', shipTitle: 'شركة التوصيل / الشحن:',
-      itemP: 'سعر الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'اطلب وادفع بـ Pi',
-      detected: 'تم تحليل الصورة بالرؤية الحاسوبية (تطابق 98%)'
-    },
+    labels: { sub: 'الكاميرا الذكية، المتاجر، والمقاضي والتوصيل بعملة Pi', wallet: 'ربط Pi', country: 'البلد:', scope: 'المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐', catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة', searchPh: 'ابحث عن مقاضي، وجبة، أو منتج...', searchBtn: 'بحث AI', camBtn: '📷 الكاميرا الذكية / صورة AI', shipTitle: 'شركة التوصيل / الشحن:', itemP: 'الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'ادفع بـ Pi', detected: 'تم تحليل الصورة بالذكاء الاصطناعي (98%)' },
     shipping: [
-      { id: 'talabat', name: '🍔 طلبات (Talabat)', fee: 10, days: '30-45 دقيقة' },
-      { id: 'deliveroo', name: '🛵 ديليفرو (Deliveroo)', fee: 12, days: '25-40 دقيقة' },
-      { id: 'aramex_ae', name: '🚚 أرامكس الإمارات', fee: 25, days: '1-2 يوم' },
-      { id: 'fedex_ae', name: '✈️ FedEx International', fee: 105, days: '3-5 أيام' }
+      { id: 'talabat', name: '🍔 طلبات (Talabat)', fee: 10, days: '30-45 د' },
+      { id: 'deliveroo', name: '🛵 ديليفرو (Deliveroo)', fee: 12, days: '25-40 د' },
+      { id: 'aramex_ae', name: '🚚 أرامكس الإمارات', fee: 25, days: '1-2 يوم' }
     ],
     foodLinks: [
       { n: 'طلبات Talabat ↗', u: 'https://talabat.com', bg: '#ff5a00', c: '#fff' },
@@ -51,20 +34,12 @@ const MARKETS = {
   },
   US: {
     name: '🇺🇸 USA / Global', dir: 'ltr', currency: 'USD', piRate: 0.67,
-    labels: {
-      sub: 'AI Camera, Grocery, Food Delivery & Global Pi Shopping', wallet: 'Connect Pi',
-      country: 'Country:', scope: 'Scope:', all: 'All', local: 'Local 🏠', global: 'Global 🌐',
-      catAll: '🌐 All', catFood: '🛒 Grocery & Food', catCars: '🚗 Cars & Parts', catHome: '🛋️ Home & Tech',
-      searchPh: 'Search groceries, food, car part, or upload...', searchBtn: 'AI Match',
-      camBtn: '📷 AI Camera / Upload Design', shipTitle: 'Delivery / Shipping Carrier:',
-      itemP: 'Item:', shipP: 'Delivery:', total: 'Total:', buy: 'Order with Pi',
-      detected: 'AI Vision Analyzed (98% Match)'
-    },
+    labels: { sub: 'AI Camera, Grocery, Food Delivery & Global Pi Shop', wallet: 'Connect Pi', country: 'Country:', scope: 'Scope:', all: 'All', local: 'Local 🏠', global: 'Global 🌐', catAll: '🌐 All', catFood: '🛒 Grocery & Food', catCars: '🚗 Cars & Parts', catHome: '🛋️ Home & Tech', searchPh: 'Search groceries, food, car part...', searchBtn: 'AI Match', camBtn: '📷 AI Camera / Upload Design', shipTitle: 'Delivery / Shipping:', itemP: 'Item:', shipP: 'Delivery:', total: 'Total:', buy: 'Pay with Pi', detected: 'AI Vision Analyzed (98% Match)' },
     shipping: [
-      { id: 'ubereats', name: '🍔 Uber Eats (Food & Grocery)', fee: 5, days: '25-40 mins' },
-      { id: 'doordash', name: '🛵 DoorDash Express', fee: 6, days: '30-45 mins' },
-      { id: 'ups', name: '🚚 UPS Ground', fee: 12, days: '2-4 days' },
-      { id: 'dhl_us', name: '✈️ DHL Worldwide Express', fee: 45, days: '3-5 days' }
+      { id: 'ubereats', name: '🍔 Uber Eats (Food & Grocery)', fee: 5, days: '25-40 m' },
+      { id: 'doordash', name: '🛵 DoorDash Express', fee: 6, days: '30-45 m' },
+      { id: 'ups', name: '🚚 UPS Ground', fee: 12, days: '2-4 d' },
+      { id: 'dhl_us', name: '✈️ DHL Express', fee: 45, days: '3-5 d' }
     ],
     foodLinks: [
       { n: 'Uber Eats ↗', u: 'https://ubereats.com', bg: '#06c167', c: '#000' },
@@ -75,7 +50,7 @@ const MARKETS = {
 };
 
 const PRODUCTS = [
-  { id: 'g1', cat: 'food', ar: 'سلة مقاضي الأسبوع الطازجة (فواكه، ألبان، مخبوزات)', en: 'Weekly Fresh Organic Grocery Basket', store: 'Tamimi Markets / Carrefour / Walmart', isGlobal: false, usd: 48, match: 99 },
+  { id: 'g1', cat: 'food', ar: 'سلة مقاضي الأسبوع الطازجة (فواكه، ألبان، مخبوزات)', en: 'Weekly Fresh Organic Grocery Basket', store: 'Tamimi / Carrefour / Walmart', isGlobal: false, usd: 48, match: 99 },
   { id: 'g2', cat: 'food', ar: 'صندوق قهوة مختصة + وجبة صحية طازجة', en: 'Specialty Coffee & Healthy Meal Box', store: 'HungerStation / Jahez / Uber Eats', isGlobal: false, usd: 18, match: 98 },
   { id: 'p1', cat: 'home', ar: 'كنب مخملي أخضر زمردي 3 مقاعد', en: 'Modern Emerald 3-Seater Sofa', store: 'Amazon / Noon', isGlobal: false, usd: 490, match: 97 },
   { id: 'p2', cat: 'cars', ar: 'طقم فحمات وهوبات سيراميك أصلية (OEM)', en: 'OEM Ceramic Brake Pads Kit', store: 'RockAuto / eBay Motors', isGlobal: true, usd: 120, match: 99 }
@@ -108,15 +83,11 @@ export default function Home() {
 
   const runMatch = (overrideCat) => {
     const activeCat = overrideCat || cat;
-    const list = PRODUCTS.filter(p => {
-      const okScope = scope === 'LOCAL' ? !p.isGlobal : scope === 'GLOBAL' ? p.isGlobal : true;
-      const okCat = activeCat === 'ALL' ? true : p.cat === activeCat;
-      return okScope && okCat;
-    });
+    const list = PRODUCTS.filter(p => (scope === 'LOCAL' ? !p.isGlobal : scope === 'GLOBAL' ? p.isGlobal : true) && (activeCat === 'ALL' ? true : p.cat === activeCat));
     setResults(list.length ? list : PRODUCTS);
   };
 
-  const handleImageUpload = (e) => {
+  const handleImg = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setPreviewImg(URL.createObjectURL(file));
@@ -140,18 +111,15 @@ export default function Home() {
 
   return (
     <div dir={m.dir} style={{ backgroundColor: '#121016', color: '#fff', minHeight: '100vh', padding: '16px', fontFamily: 'sans-serif' }}>
-      <Head><title>Visual AI Shop — Grocery, Delivery & Global Stores</title></Head>
-
+      <Head><title>Visual AI Shop</title></Head>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
         <div><h1 style={{ color: '#f5b041', margin: 0, fontSize: '20px' }}>Visual AI Shop</h1><p style={{ color: '#aaa', margin: '2px 0 0', fontSize: '11px' }}>{L.sub}</p></div>
         <button onClick={connect} style={{ backgroundColor: '#6c3483', color: '#fff', border: 'none', padding: '8px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold' }}>{user ? `@${user.username}` : L.wallet}</button>
       </div>
 
       <div style={{ backgroundColor: '#1b1626', padding: '10px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #6c3483' }}>
-        <input ref={fileRef} type="file" accept="image/*" capture="environment" onChange={handleImageUpload} style={{ display: 'none' }} />
-        <button onClick={() => fileRef.current?.click()} style={{ width: '100%', backgroundColor: '#8e44ad', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px', marginBottom: '8px' }}>
-          {L.camBtn}
-        </button>
+        <input ref={fileRef} type="file" accept="image/*" capture="environment" onChange={handleImg} style={{ display: 'none' }} />
+        <button onClick={() => fileRef.current?.click()} style={{ width: '100%', backgroundColor: '#8e44ad', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px', marginBottom: '8px' }}>{L.camBtn}</button>
         {previewImg && (
           <div style={{ marginBottom: '8px', textAlign: 'center', backgroundColor: '#121016', padding: '6px', borderRadius: '8px' }}>
             <img src={previewImg} alt="AI Scan" style={{ maxHeight: '110px', borderRadius: '6px' }} />
@@ -159,11 +127,7 @@ export default function Home() {
           </div>
         )}
         <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
-          {[
-            { n: 'DALL·E ↗', u: 'https://chatgpt.com', bg: '#10a37f' },
-            { n: 'Gemini AI ↗', u: 'https://google.com', bg: '#4285f4' },
-            { n: 'Midjourney ↗', u: 'https://midjourney.com', bg: '#2c3e50' }
-          ].map((ai, i) => (
+          {[{ n: 'DALL·E ↗', u: 'https://chatgpt.com', bg: '#10a37f' }, { n: 'Gemini AI ↗', u: 'https://google.com', bg: '#4285f4' }, { n: 'Midjourney ↗', u: 'https://midjourney.com', bg: '#2c3e50' }].map((ai, i) => (
             <a key={i} href={ai.u} target="_blank" rel="noreferrer" style={{ backgroundColor: ai.bg, color: '#fff', padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', textDecoration: 'none' }}>{ai.n}</a>
           ))}
         </div>
@@ -171,3 +135,11 @@ export default function Home() {
 
       <div style={{ backgroundColor: '#1e1b24', padding: '10px', borderRadius: '8px', marginBottom: '10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+          <span style={{ fontSize: '12px' }}>🌍 {L.country}</span>
+          <select value={country} onChange={e => setCountry(e.target.value)} style={{ backgroundColor: '#121016', color: '#f5b041', border: '1px solid #555', padding: '5px', borderRadius: '6px' }}>
+            {Object.entries(MARKETS).map(([k, v]) => <option key={k} value={k}>{v.name} ({v.currency})</option>)}
+          </select>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: '12px' }}>🏪 {L.scope}</span>
+          <div style={{ display: 'flex', gap: '5px' }}>
