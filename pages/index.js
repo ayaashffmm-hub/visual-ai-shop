@@ -3,8 +3,8 @@ import Head from 'next/head';
 
 const MARKETS = {
   SA: {
-    name: '🇸🇦 السعودية', dir: 'rtl', currency: 'SAR', piRate: 2.5,
-    labels: { sub: 'الكاميرا الذكية، المتاجر، والمقاضي والتوصيل بعملة Pi', wallet: 'ربط Pi', country: 'البلد:', scope: 'المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐', catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة', searchPh: 'ابحث عن مقاضي، وجبة، سيارة، أو ارفع صورة...', searchBtn: 'بحث AI', camBtn: '📷 الكاميرا الذكية / صورة AI', shipTitle: 'شركة التوصيل / الشحن:', itemP: 'الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'ادفع بـ Pi', detected: 'تم تحليل الصورة بالذكاء الاصطناعي (98%)' },
+    name: '🇸🇦 السعودية', dir: 'rtl', langCode: 'ar-SA', currency: 'SAR', piRate: 2.5,
+    labels: { sub: 'الكاميرا الذكية، الصوت، والمقاضي والتوصيل بعملة Pi', wallet: 'ربط Pi', country: 'البلد:', scope: 'المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐', catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة', searchPh: 'ابحث بالصوت، الصورة، أو اكتب طلبك...', searchBtn: 'بحث AI', camBtn: '📷 الكاميرا الذكية', voiceBtn: '🎙️ صوت', listening: '🔴 جاري الاستماع...', shipTitle: 'شركة التوصيل / الشحن:', itemP: 'الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'ادفع بـ Pi', detected: 'تم تحليل الصورة بالذكاء الاصطناعي (98%)' },
     shipping: [
       { id: 'hunger', name: '🍔 هنقرستيشن (HungerStation)', fee: 12, days: '30-45 د' },
       { id: 'jahez', name: '🛵 جاهز (Jahez)', fee: 14, days: '25-40 د' },
@@ -20,8 +20,8 @@ const MARKETS = {
     ]
   },
   AE: {
-    name: '🇦🇪 الإمارات', dir: 'rtl', currency: 'AED', piRate: 2.45,
-    labels: { sub: 'الكاميرا الذكية، المتاجر، والمقاضي والتوصيل بعملة Pi', wallet: 'ربط Pi', country: 'البلد:', scope: 'المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐', catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة', searchPh: 'ابحث عن مقاضي، وجبة، أو منتج...', searchBtn: 'بحث AI', camBtn: '📷 الكاميرا الذكية / صورة AI', shipTitle: 'شركة التوصيل / الشحن:', itemP: 'الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'ادفع بـ Pi', detected: 'تم تحليل الصورة بالذكاء الاصطناعي (98%)' },
+    name: '🇦🇪 الإمارات', dir: 'rtl', langCode: 'ar-AE', currency: 'AED', piRate: 2.45,
+    labels: { sub: 'الكاميرا الذكية، الصوت، والمقاضي والتوصيل بعملة Pi', wallet: 'ربط Pi', country: 'البلد:', scope: 'المتجر:', all: 'الكل', local: 'محلي 🏠', global: 'عالمي 🌐', catAll: '🌐 الكل', catFood: '🛒 مواد غذائية ومطاعم', catCars: '🚗 سيارات وقطع', catHome: '🛋️ أثاث وأجهزة', searchPh: 'ابحث بالصوت، الصورة، أو اكتب طلبك...', searchBtn: 'بحث AI', camBtn: '📷 الكاميرا الذكية', voiceBtn: '🎙️ صوت', listening: '🔴 جاري الاستماع...', shipTitle: 'شركة التوصيل / الشحن:', itemP: 'الطلب:', shipP: 'التوصيل:', total: 'الإجمالي:', buy: 'ادفع بـ Pi', detected: 'تم تحليل الصورة بالذكاء الاصطناعي (98%)' },
     shipping: [
       { id: 'talabat', name: '🍔 طلبات (Talabat)', fee: 10, days: '30-45 د' },
       { id: 'deliveroo', name: '🛵 ديليفرو (Deliveroo)', fee: 12, days: '25-40 د' },
@@ -33,8 +33,8 @@ const MARKETS = {
     ]
   },
   US: {
-    name: '🇺🇸 USA / Global', dir: 'ltr', currency: 'USD', piRate: 0.67,
-    labels: { sub: 'AI Camera, Grocery, Food Delivery & Global Pi Shop', wallet: 'Connect Pi', country: 'Country:', scope: 'Scope:', all: 'All', local: 'Local 🏠', global: 'Global 🌐', catAll: '🌐 All', catFood: '🛒 Grocery & Food', catCars: '🚗 Cars & Parts', catHome: '🛋️ Home & Tech', searchPh: 'Search groceries, food, car part...', searchBtn: 'AI Match', camBtn: '📷 AI Camera / Upload Design', shipTitle: 'Delivery / Shipping:', itemP: 'Item:', shipP: 'Delivery:', total: 'Total:', buy: 'Pay with Pi', detected: 'AI Vision Analyzed (98% Match)' },
+    name: '🇺🇸 USA / Global', dir: 'ltr', langCode: 'en-US', currency: 'USD', piRate: 0.67,
+    labels: { sub: 'AI Camera, Voice Search, Grocery & Global Pi Shop', wallet: 'Connect Pi', country: 'Country:', scope: 'Scope:', all: 'All', local: 'Local 🏠', global: 'Global 🌐', catAll: '🌐 All', catFood: '🛒 Grocery & Food', catCars: '🚗 Cars & Parts', catHome: '🛋️ Home & Tech', searchPh: 'Speak, upload image, or search...', searchBtn: 'AI Match', camBtn: '📷 AI Camera', voiceBtn: '🎙️ Voice', listening: '🔴 Listening...', shipTitle: 'Delivery / Shipping:', itemP: 'Item:', shipP: 'Delivery:', total: 'Total:', buy: 'Pay with Pi', detected: 'AI Vision Analyzed (98% Match)' },
     shipping: [
       { id: 'ubereats', name: '🍔 Uber Eats (Food & Grocery)', fee: 5, days: '25-40 m' },
       { id: 'doordash', name: '🛵 DoorDash Express', fee: 6, days: '30-45 m' },
@@ -63,6 +63,7 @@ export default function Home() {
   const [carrier, setCarrier] = useState('hunger');
   const [query, setQuery] = useState('');
   const [previewImg, setPreviewImg] = useState(null);
+  const [isListening, setIsListening] = useState(false);
   const [results, setResults] = useState([]);
   const [user, setUser] = useState(null);
   const fileRef = useRef(null);
@@ -85,6 +86,21 @@ export default function Home() {
     const activeCat = overrideCat || cat;
     const list = PRODUCTS.filter(p => (scope === 'LOCAL' ? !p.isGlobal : scope === 'GLOBAL' ? p.isGlobal : true) && (activeCat === 'ALL' ? true : p.cat === activeCat));
     setResults(list.length ? list : PRODUCTS);
+  };
+
+  const startVoice = () => {
+    const SpeechRec = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (!SpeechRec) return alert('Voice search is not supported in this browser.');
+    const rec = new SpeechRec();
+    rec.lang = m.langCode;
+    rec.onstart = () => setIsListening(true);
+    rec.onend = () => setIsListening(false);
+    rec.onresult = (e) => {
+      const text = e.results[0][0].transcript;
+      setQuery(text);
+      runMatch();
+    };
+    rec.start();
   };
 
   const handleImg = (e) => {
@@ -118,7 +134,10 @@ export default function Home() {
 
       <div style={{ backgroundColor: '#1b1626', padding: '10px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #6c3483' }}>
         <input ref={fileRef} type="file" accept="image/*" capture="environment" onChange={handleImg} style={{ display: 'none' }} />
-        <button onClick={() => fileRef.current?.click()} style={{ width: '100%', backgroundColor: '#8e44ad', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px', marginBottom: '8px' }}>{L.camBtn}</button>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+          <button onClick={() => fileRef.current?.click()} style={{ flex: 2, backgroundColor: '#8e44ad', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px' }}>{L.camBtn}</button>
+          <button onClick={startVoice} style={{ flex: 1, backgroundColor: isListening ? '#c0392b' : '#2980b9', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px' }}>{isListening ? L.listening : L.voiceBtn}</button>
+        </div>
         {previewImg && (
           <div style={{ marginBottom: '8px', textAlign: 'center', backgroundColor: '#121016', padding: '6px', borderRadius: '8px' }}>
             <img src={previewImg} alt="AI Scan" style={{ maxHeight: '110px', borderRadius: '6px' }} />
