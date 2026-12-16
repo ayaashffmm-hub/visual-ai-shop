@@ -108,7 +108,6 @@ export default function Home() {
       });
     } catch (e) {}
   };
-
   return (
     <div dir={m.dir} style={{ backgroundColor: '#121016', color: '#fff', minHeight: '100vh', padding: '16px', fontFamily: 'sans-serif' }}>
       <Head><title>Visual AI Shop</title></Head>
@@ -143,3 +142,59 @@ export default function Home() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: '12px' }}>🏪 {L.scope}</span>
           <div style={{ display: 'flex', gap: '5px' }}>
+            {[['ALL', L.all], ['LOCAL', L.local], ['GLOBAL', L.global]].map(([k, lbl]) => (
+              <button key={k} onClick={() => setScope(k)} style={{ backgroundColor: scope === k ? '#f5b041' : '#121016', color: scope === k ? '#000' : '#ccc', border: '1px solid #444', padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold' }}>{lbl}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', marginBottom: '10px' }}>
+        {[['ALL', L.catAll], ['food', L.catFood], ['cars', L.catCars], ['home', L.catHome]].map(([id, lbl]) => (
+          <button key={id} onClick={() => { setCat(id); runMatch(id); }} style={{ backgroundColor: cat === id ? '#27ae60' : '#1e1b24', color: '#fff', border: '1px solid #333', padding: '6px 10px', borderRadius: '18px', fontSize: '11px', fontWeight: 'bold', whiteSpace: 'nowrap' }}>{lbl}</button>
+        ))}
+      </div>
+
+      <div style={{ backgroundColor: '#191620', padding: '10px', borderRadius: '8px', marginBottom: '10px' }}>
+        <div style={{ fontSize: '12px', color: '#f5b041', marginBottom: '6px' }}>🛵 {L.shipTitle}</div>
+        <select value={carrier} onChange={e => setCarrier(e.target.value)} style={{ width: '100%', backgroundColor: '#121016', color: '#fff', border: '1px solid #555', padding: '8px', borderRadius: '6px', fontSize: '12px' }}>
+          {m.shipping.map(s => <option key={s.id} value={s.id}>{s.name} — {s.fee} {m.currency} ({toPi(s.fee)} Pi) | {s.days}</option>)}
+        </select>
+      </div>
+
+      <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+        <input value={query} onChange={e => setQuery(e.target.value)} placeholder={L.searchPh} style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1px solid #444', backgroundColor: '#1e1b24', color: '#fff', fontSize: '12px' }} />
+        <button onClick={() => runMatch()} style={{ backgroundColor: '#a04000', color: '#fff', border: 'none', padding: '10px 14px', borderRadius: '8px', fontWeight: 'bold', fontSize: '12px' }}>{L.searchBtn}</button>
+      </div>
+
+      {results.map(item => {
+        const pLoc = toLocal(item.usd);
+        const totLoc = pLoc + shipObj.fee;
+        const totPi = toPi(totLoc);
+        return (
+          <div key={item.id} style={{ backgroundColor: '#1e1b24', padding: '12px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #2e2938' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+              <strong style={{ fontSize: '14px' }}>{m.dir === 'rtl' ? item.ar : item.en}</strong>
+              <span style={{ backgroundColor: item.cat === 'food' ? '#1e8449' : '#1b4f72', padding: '2px 7px', borderRadius: '5px', fontSize: '10px' }}>{item.cat === 'food' ? '🛒 مقاضي/طعام' : L.local}</span>
+            </div>
+            <div style={{ fontSize: '11px', color: '#aaa', marginBottom: '6px' }}>{item.store} • تطابق {item.match}%</div>
+            <div style={{ backgroundColor: '#141218', padding: '8px', borderRadius: '6px', fontSize: '12px', marginBottom: '8px' }}>
+              <div>{L.itemP} {pLoc.toLocaleString()} {m.currency} | {L.shipP} {shipObj.fee} {m.currency} ({shipObj.days})</div>
+              <div style={{ color: '#f5b041', fontWeight: 'bold', marginTop: '4px' }}>{L.total} {totPi} Pi ({totLoc.toLocaleString()} {m.currency})</div>
+            </div>
+            <button onClick={() => buy(item)} style={{ width: '100%', backgroundColor: '#6c3483', color: '#fff', border: 'none', padding: '9px', borderRadius: '6px', fontWeight: 'bold' }}>{L.buy} ({totPi} Pi)</button>
+          </div>
+        );
+      })}
+
+      <div style={{ backgroundColor: '#191620', padding: '10px', borderRadius: '8px', border: '1px dashed #444', marginTop: '10px' }}>
+        <div style={{ fontSize: '11px', color: '#ccc', marginBottom: '6px' }}>🛒 متاجر المقاضي وتوصيل الطعام المباشرة ({m.name}):</div>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {m.foodLinks.map((fl, idx) => (
+            <a key={idx} href={fl.u} target="_blank" rel="noreferrer" style={{ backgroundColor: fl.bg, color: fl.c, padding: '6px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', textDecoration: 'none' }}>{fl.n}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
