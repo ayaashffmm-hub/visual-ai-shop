@@ -298,3 +298,25 @@ export default function Home() {
           <div key={item.id} style={{ backgroundColor: '#1e1b24', padding: '12px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #2e2938' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
               <strong style={{ fontSize: '14px' }}>{lang === 'ar' ? item.ar : item.en}</strong>
+              <span style={{ backgroundColor: '#16a085', padding: '2px 7px', borderRadius: '5px', fontSize: '10px' }}>{L.cats[item.cat]}</span>
+            </div>
+            <div style={{ fontSize: '11px', color: '#aaa', marginBottom: '6px' }}>{item.store} • 99%</div>
+            <div style={{ backgroundColor: '#141218', padding: '8px', borderRadius: '6px', fontSize: '12px', marginBottom: '8px' }}>
+              <div>{L.item} {pLoc.toLocaleString()} {m.cur} | {L.fee} {shipFeeLoc} {m.cur} ({shipObj.time})</div>
+              <div style={{ color: '#f5b041', fontWeight: 'bold', marginTop: '4px' }}>{L.total} {totPi.toLocaleString()} Pi ({totLoc.toLocaleString()} {m.cur})</div>
+            </div>
+            <button onClick={() => pay(item)} style={{ width: '100%', backgroundColor: '#6c3483', color: '#fff', border: 'none', padding: '9px', borderRadius: '6px', fontWeight: 'bold' }}>{L.buy} ({totPi.toLocaleString()} Pi)</button>
+          </div>
+        );
+      })}
+
+      <div style={{ backgroundColor: '#191620', padding: '10px', borderRadius: '8px', border: '1px dashed #555' }}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {srv.links.map((l, i) => (
+            <a key={i} href={l.u} target="_blank" rel="noreferrer" style={{ backgroundColor: l.bg, color: l.c, padding: '6px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', textDecoration: 'none' }}>{l.n}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
