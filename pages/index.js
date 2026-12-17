@@ -177,3 +177,173 @@ const DATA = {
 const ITEMS = [
   { id: 'g1', cat: 'food', tagAr: '🍔 مطاعم وتوصيل', tagEn: '🍔 Food', ar: 'وجبة عائلية طازجة + قهوة مختصة (توصيل فوري)', en: 'Fresh Family Meal + Specialty Coffee', store: 'HungerStation / Jahez / Uber Eats', global: false, usd: 22 },
   { id: 'g2', cat: 'food', tagAr: '🛒 مقاضي', tagEn: '🛒 Grocery', ar: 'سلة مقاضي الأسبوع الطازجة (فواكه، ألبان، مخبوزات)', en: 'Weekly Organic Grocery Basket', store: 'Tamimi / Carrefour / Walmart', global: false, usd: 45 },
+  { id: 'c1', cat: 'cars', tagAr: '🔑 إيجار سيارة', tagEn: '🔑 Car Rental', ar: 'إيجار سيارة سيدان عائلية حديثة (باقة أسبوعية)', en: 'Modern Family Sedan Rental (Weekly)', store: 'Yelo / Theeb / Rentalcars', global: true, usd: 240 },
+  { id: 'c2', cat: 'cars', tagAr: '🚗 سيارة للبيع', tagEn: '🚗 Car Sale', ar: 'سيارة SUV هجينة دفع رباعي 2026 (زيرو)', en: '2026 Hybrid AWD SUV (Brand New)', store: 'AutoHub / Haraj / AutoTrader', global: false, usd: 36000 },
+  { id: 'd1', cat: 'design', tagAr: '🍳 مطبخ وأثاث AI', tagEn: '🍳 Kitchen/Home', ar: 'تصميم وتنفيذ مطبخ مودرن ذكي + طقم كنب عصري', en: 'Smart Modern Kitchen + Living Sofa Set', store: 'IKEA / Abyat / Wayfair', global: false, usd: 1850 },
+  { id: 'r1', cat: 'real', tagAr: '🏢 عقار بيع/إيجار', tagEn: '🏢 Real Estate', ar: 'فيلا مودرن ذكية 4 غرف نوم مع مسبح (تمليك أو إيجار)', en: 'Modern Smart 4BR Villa (Sale or Rent)', store: 'Aqar / Bayut / Zillow', global: false, usd: 295000 }
+];
+
+export default function Home() {
+  const [country, setCountry] = useState('SA');
+  const [scope, setScope] = useState('ALL');
+  const [cat, setCat] = useState('ALL');
+  const [carrier, setCarrier] = useState('hunger');
+  const [query, setQuery] = useState('');
+  const [img, setImg] = useState(null);
+  const [listening, setListening] = useState(false);
+  const [results, setResults] = useState([]);
+  const [user, setUser] = useState(null);
+  const fileRef = useRef(null);
+
+  const m = DATA[country];
+  const L = m.ui;
+  const srv = m.services[cat] || m.services.ALL;
+
+  useEffect(() => {
+    setCarrier(srv.list[0].id);
+  }, [country, cat]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.Pi) {
+      window.Pi.init({ version: '2.0', sandbox: false });
+    }
+  }, []);
+
+  const connect = async () => {
+    if (!window?.Pi) return alert('Open inside Pi Browser');
+    try {
+      const auth = await window.Pi.authenticate(['payments', 'username'], () => {});
+      setUser(auth.user);
+    } catch (e) {}
+  };
+
+  const toLocal = (usd) => Math.round(usd * m.mult);
+  const toPi = (loc) => Math.max(0.5, Math.round((loc / m.rate) * 10) / 10);
+
+  const search = (nextCat) => {
+    const active = nextCat || cat;
+    const list = ITEMS.filter((i) => {
+      const okScope = scope === 'LOCAL' ? !i.global : scope === 'GLOBAL' ? i.global : true;
+      const okCat = active === 'ALL' ? true : i.cat === active;
+      return okScope && okCat;
+    });
+    setResults(list.length ? list : ITEMS);
+  };
+
+  const listenVoice = () => {
+    const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (!SR) return alert('Voice search not supported here.');
+    const rec = new SR();
+    rec.lang = m.lang;
+    rec.onstart = () => setListening(true);
+    rec.onend = () => setListening(false);
+    rec.onresult = (e) => {
+      setQuery(e.results[0][0].transcript);
+      search();
+    };
+    rec.start();
+  };
+
+  const onUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImg(URL.createObjectURL(file));
+    if (!query.trim()) setQuery('AI Visual Scan');
+    search();
+  };
+
+  const shipObj = srv.list.find((s) => s.id === carrier) || srv.list[0];
+
+  const pay = async (item) => {
+    const totLoc = toLocal(item.usd) + shipObj.fee;
+    const totPi = toPi(totLoc);
+    const title = m.dir === 'rtl' ? item.ar : item.en;
+    if (!window?.Pi) return alert(`${L.total} ${totPi.toLocaleString()} Pi (${totLoc.toLocaleString()} ${m.cur})`);
+    try {
+      await window.Pi.createPayment(
+        { amount: totPi, memo: `${title} + ${shipObj.name}`, metadata: { id: item.id } },
+        { onReadyForServerApproval: () => {}, onReadyForServerCompletion: (id, tx) => alert(`Done: ${tx}`), onCancel: () => {}, onError: () => {} }
+      );
+    } catch (e) {}
+  };
+
+  return (
+    <div dir={m.dir} style={{ backgroundColor: '#121016', color: '#fff', minHeight: '100vh', padding: '16px', fontFamily: 'sans-serif' }}>
+      <Head><title>Visual AI Shop</title></Head>
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+        <div>
+          <h1 style={{ color: '#f5b041', margin: 0, fontSize: '20px' }}>Visual AI Shop</h1>
+          <p style={{ color: '#aaa', margin: '2px 0 0', fontSize: '11px' }}>{L.sub}</p>
+        </div>
+        <button onClick={connect} style={{ backgroundColor: '#6c3483', color: '#fff', border: 'none', padding: '8px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold' }}>
+          {user ? `@${user.username}` : L.wallet}
+        </button>
+      </div>
+
+      <div style={{ backgroundColor: '#1b1626', padding: '10px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #6c3483' }}>
+        <input ref={fileRef} type="file" accept="image/*" capture="environment" onChange={onUpload} style={{ display: 'none' }} />
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+          <button onClick={() => fileRef.current?.click()} style={{ flex: 2, backgroundColor: '#8e44ad', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px' }}>{L.cam}</button>
+          <button onClick={listenVoice} style={{ flex: 1, backgroundColor: listening ? '#c0392b' : '#2980b9', color: '#fff', border: 'none', padding: '10px', borderRadius: '8px', fontWeight: 'bold', fontSize: '13px' }}>{listening ? L.listen : L.mic}</button>
+        </div>
+        {img && (
+          <div style={{ marginBottom: '8px', textAlign: 'center', backgroundColor: '#121016', padding: '6px', borderRadius: '8px' }}>
+            <img src={img} alt="AI" style={{ maxHeight: '100px', borderRadius: '6px' }} />
+            <div style={{ color: '#58d68d', fontSize: '11px', marginTop: '4px' }}>✅ {L.scanOk}</div>
+          </div>
+        )}
+        <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+          {[{ n: 'Planner 5D ↗', u: 'https://planner5d.com', bg: '#e67e22' }, { n: 'DALL·E ↗', u: 'https://chatgpt.com', bg: '#10a37f' }, { n: 'Gemini AI ↗', u: 'https://google.com', bg: '#4285f4' }].map((a, i) => (
+            <a key={i} href={a.u} target="_blank" rel="noreferrer" style={{ backgroundColor: a.bg, color: '#fff', padding: '4px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 'bold', textDecoration: 'none' }}>{a.n}</a>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ backgroundColor: '#1e1b24', padding: '10px', borderRadius: '8px', marginBottom: '10px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+          <span style={{ fontSize: '12px' }}>🌍 {L.country}</span>
+          <select value={country} onChange={(e) => setCountry(e.target.value)} style={{ backgroundColor: '#121016', color: '#f5b041', border: '1px solid #555', padding: '5px', borderRadius: '6px' }}>
+            {Object.entries(DATA).map(([k, v]) => <option key={k} value={k}>{v.name} ({v.cur})</option>)}
+          </select>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: '12px' }}>🏪 {L.scope}</span>
+          <div style={{ display: 'flex', gap: '5px' }}>
+            {[['ALL', L.all], ['LOCAL', L.local], ['GLOBAL', L.global]].map(([k, lbl]) => (
+              <button key={k} onClick={() => setScope(k)} style={{ backgroundColor: scope === k ? '#f5b041' : '#121016', color: scope === k ? '#000' : '#ccc', border: '1px solid #444', padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold' }}>{lbl}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }}>
+        {m.cats.map((c) => (
+          <button key={c.id} onClick={() => { setCat(c.id); search(c.id); }} style={{ backgroundColor: cat === c.id ? '#27ae60' : '#1e1b24', color: '#fff', border: cat === c.id ? '1px solid #58d68d' : '1px solid #444', padding: '7px 11px', borderRadius: '18px', fontSize: '11px', fontWeight: 'bold' }}>
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ backgroundColor: '#191620', padding: '10px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #3a2e4a' }}>
+        <div style={{ fontSize: '12px', color: '#f5b041', marginBottom: '6px', fontWeight: 'bold' }}>{srv.title}</div>
+        <select value={carrier} onChange={(e) => setCarrier(e.target.value)} style={{ width: '100%', backgroundColor: '#121016', color: '#fff', border: '1px solid #555', padding: '8px', borderRadius: '6px', fontSize: '12px' }}>
+          {srv.list.map((s) => (
+            <option key={s.id} value={s.id}>{s.name} — {s.fee} {m.cur} ({toPi(s.fee)} Pi) | {s.time}</option>
+          ))}
+        </select>
+      </div>
+
+      <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={L.ph} style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1px solid #444', backgroundColor: '#1e1b24', color: '#fff', fontSize: '12px' }} />
+        <button onClick={() => search()} style={{ backgroundColor: '#a04000', color: '#fff', border: 'none', padding: '10px 14px', borderRadius: '8px', fontWeight: 'bold', fontSize: '12px' }}>{L.btn}</button>
+      </div>
+
+      {results.map((item) => {
+        const pLoc = toLocal(item.usd);
+        const totLoc = pLoc + shipObj.fee;
+        const totPi = toPi(totLoc);
+        return (
+          <div key={item.id} style={{ backgroundColor: '#1e1b24', padding: '12px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #2e2938' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+              <strong style={{ fontSize: '14px' }}>{m.dir === 'rtl' ? item.ar : item.en}</strong>
