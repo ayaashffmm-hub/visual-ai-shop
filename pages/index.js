@@ -337,7 +337,30 @@ export default function Home() {
       <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={L.ph} style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1px solid #444', backgroundColor: '#1e1b24', color: '#fff', fontSize: '12px' }} />
         <button onClick={() => search()} style={{ backgroundColor: '#a04000', color: '#fff', border: 'none', padding: '10px 14px', borderRadius: '8px', fontWeight: 'bold', fontSize: '12px' }}>{L.btn}</button>
+      </div>              <span style={{ backgroundColor: '#16a085', padding: '2px 7px', borderRadius: '5px', fontSize: '10px' }}>{m.dir === 'rtl' ? item.tagAr : item.tagEn}</span>
+            </div>
+            <div style={{ fontSize: '11px', color: '#aaa', marginBottom: '6px' }}>{item.store} • 99%</div>
+            <div style={{ backgroundColor: '#141218', padding: '8px', borderRadius: '6px', fontSize: '12px', marginBottom: '8px' }}>
+              <div>{L.item} {pLoc.toLocaleString()} {m.cur} | {L.fee} {shipObj.fee} {m.cur} ({shipObj.time})</div>
+              <div style={{ color: '#f5b041', fontWeight: 'bold', marginTop: '4px' }}>{L.total} {totPi.toLocaleString()} Pi ({totLoc.toLocaleString()} {m.cur})</div>
+            </div>
+            <button onClick={() => pay(item)} style={{ width: '100%', backgroundColor: '#6c3483', color: '#fff', border: 'none', padding: '9px', borderRadius: '6px', fontWeight: 'bold' }}>{L.buy} ({totPi.toLocaleString()} Pi)</button>
+          </div>
+        );
+      })}
+
+      <div style={{ backgroundColor: '#191620', padding: '10px', borderRadius: '8px', border: '1px dashed #555' }}>
+        <div style={{ fontSize: '11px', color: '#f5b041', marginBottom: '6px', fontWeight: 'bold' }}>{srv.linksTitle}</div>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {srv.links.map((l, i) => (
+            <a key={i} href={l.u} target="_blank" rel="noreferrer" style={{ backgroundColor: l.bg, color: l.c, padding: '6px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', textDecoration: 'none' }}>{l.n}</a>
+          ))}
+        </div>
       </div>
+    </div>
+  );
+}
+
 
       {results.map((item) => {
         const pLoc = toLocal(item.usd);
